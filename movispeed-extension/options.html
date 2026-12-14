@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MoviSpeed Settings &amp; Shortcuts Manager</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="icons/icon32.png" />
+  <link rel="stylesheet" href="options.css" />
+</head>
+<body>
+  <div class="options-shell">
+    <header class="opt-header">
+      <div class="opt-brand">
+        <img src="icons/icon48.png" alt="" width="34" height="34" class="opt-logo" />
+        <div>
+          <h1>MoviSpeed Settings &amp; Shortcuts</h1>
+          <p>Global Speed engine, smart Spacebar gestures, and custom page keybindings</p>
+        </div>
+      </div>
+
+      <div class="opt-header-actions">
+        <span class="save-toast hidden" id="saveToast">✓ Saved</span>
+        <button type="button" class="secondary-btn" id="exportBtn">Export JSON</button>
+        <button type="button" class="secondary-btn" id="importBtn">Import JSON</button>
+        <input type="file" id="importFileInput" accept=".json,application/json" class="hidden-input" />
+        <button type="button" class="primary-btn" id="openDashboardBtn">▷ Open Player Dashboard</button>
+      </div>
+    </header>
+
+    <main class="opt-grid">
+      <!-- Left Column: Playback, Spacebar & HUD Settings -->
+      <div class="opt-col-settings">
+        <!-- Smart Spacebar Card -->
+        <section class="card">
+          <div class="card-head">
+            <h2>Smart Spacebar Gesture</h2>
+            <label class="switch">
+              <input type="checkbox" id="spacebarEnabled" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <p class="card-desc">
+            Tap <kbd>Space</kbd> (&lt; threshold) to toggle Play/Pause. Hold <kbd>Space</kbd> to temporarily boost playback speed and revert cleanly on release.
+          </p>
+
+          <div class="field-row">
+            <label for="spacebarFastSpeed">Hold Fast-Forward Speed</label>
+            <div class="input-unit">
+              <input type="number" id="spacebarFastSpeed" min="1.1" max="16" step="0.1" />
+              <span>x</span>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <label for="spacebarThresholdMs">Long-Press Hold Threshold</label>
+            <div class="input-unit">
+              <input type="number" id="spacebarThresholdMs" min="120" max="1000" step="10" />
+              <span>ms</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Global Speed & Playback Card -->
+        <section class="card">
+          <div class="card-head">
+            <h2>Global Speed Engine</h2>
+          </div>
+
+          <div class="field-row">
+            <label for="globalSpeedInput">Active Global Speed</label>
+            <div class="input-unit">
+              <input type="number" id="globalSpeedInput" min="0.1" max="16" step="0.05" />
+              <span>x</span>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <label for="speedStepInput">Default Speed Step</label>
+            <div class="input-unit">
+              <input type="number" id="speedStepInput" min="0.05" max="2" step="0.05" />
+              <span>x</span>
+            </div>
+          </div>
+
+          <div class="field-row">
+            <label for="skipSecondsInput">Default Seek Skip</label>
+            <div class="input-unit">
+              <input type="number" id="skipSecondsInput" min="1" max="300" step="1" />
+              <span>sec</span>
+            </div>
+          </div>
+
+          <div class="toggle-row">
+            <div>
+              <div class="toggle-title">Preserve Audio Pitch</div>
+              <div class="toggle-sub">Prevents chipmunk distortion at higher speeds</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="preservePitch" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-row">
+            <div>
+              <div class="toggle-title">Remember Speed Per Website</div>
+              <div class="toggle-sub">Store separate playback speeds per hostname</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="rememberPerDomain" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="toggle-row">
+            <div>
+              <div class="toggle-title">Resume Playback Position</div>
+              <div class="toggle-sub">Automatically continue local files &amp; URLs from where you stopped</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox" id="resumePlayback" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="field-row">
+            <label>Saved Resume History</label>
+            <button type="button" class="mini-danger-btn" id="clearResumeHistoryBtn">Clear Saved Positions</button>
+          </div>
+
+          <div class="domain-rules hidden" id="domainRulesSection">
+            <div class="domain-rules-head">
+              <span>Saved Website Speeds</span>
+              <button type="button" class="mini-danger-btn" id="clearDomainsBtn">Clear All</button>
+            </div>
+            <div class="domain-list" id="domainList"></div>
+          </div>
+        </section>
+
+        <!-- Visual HUD Card -->
+        <section class="card">
+          <div class="card-head">
+            <h2>Visual HUD Overlay</h2>
+            <label class="switch">
+              <input type="checkbox" id="showHud" />
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div class="field-row">
+            <label for="hudPosition">HUD Position</label>
+            <select id="hudPosition" class="select-input">
+              <option value="top-left">Top Left</option>
+              <option value="top-center">Top Center</option>
+              <option value="top-right">Top Right</option>
+              <option value="bottom-center">Bottom Center</option>
+            </select>
+          </div>
+
+          <div class="field-row">
+            <label for="hudDurationMs">HUD Display Duration</label>
+            <div class="input-unit">
+              <input type="number" id="hudDurationMs" min="300" max="4000" step="100" />
+              <span>ms</span>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right Column: Custom Shortcuts Manager -->
+      <section class="card shortcuts-card">
+        <div class="shortcuts-head">
+          <div>
+            <h2>Page Shortcuts Manager</h2>
+            <p class="card-desc">
+              Click any key badge to record a new key or combo (e.g., <kbd>Ctrl + Shift + D</kbd>, <kbd>Alt + 2</kbd>). Press <kbd>Esc</kbd> to cancel recording.
+            </p>
+          </div>
+          <div class="shortcuts-toolbar">
+            <button type="button" class="secondary-btn" id="resetShortcutsBtn">Reset Defaults</button>
+            <button type="button" class="primary-btn" id="addShortcutBtn">+ Add Shortcut</button>
+          </div>
+        </div>
+
+        <div class="shortcuts-table-wrap">
+          <table class="shortcuts-table">
+            <thead>
+              <tr>
+                <th class="col-on">On</th>
+                <th class="col-action">Action</th>
+                <th class="col-val">Value</th>
+                <th class="col-key">Key Binding</th>
+                <th class="col-del"></th>
+              </tr>
+            </thead>
+            <tbody id="shortcutsTbody"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="shared.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
